@@ -10,6 +10,9 @@
 // @match        *://*.duckduckgo.com/*
 // @match        *://duckduckgo.com/*
 // @homepageURL  https://github.com/foreachidea/ddg-decent-map
+// @supportURL   https://github.com/foreachidea/ddg-decent-map/issues
+// @updateURL    https://raw.githubusercontent.com/foreachidea/ddg-decent-map/main/ddg-decent-map.user.js
+// @downloadURL  https://raw.githubusercontent.com/foreachidea/ddg-decent-map/main/ddg-decent-map.user.js
 // @grant        none
 // @run-at       document-end
 // ==/UserScript==
