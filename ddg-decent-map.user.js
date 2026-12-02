@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-FileCopyrightText: 2026 foreachidea
+// SPDX-FileNotice: Part of the ddg-decent-map script.
+
 // ==UserScript==
 // @name         DuckDuckGo - Decent Map
 // @namespace    https://github.com/foreachidea/ddg-decent-map
