@@ -1,5 +1,7 @@
 # DuckDuckGo Decent Map
-DuckDuckGo Map sucks! Let's replace it with Open Street Map and Google Map. That's it.
+DuckDuckGo search engine provided Map sucks! Let's replace it with Open Street Map and Google Map. That's it.
+
+![henderson island search](https://raw.githubusercontent.com/foreachidea/media/ggd-decent-map/henderson_island_search.jpg)
 
 Developed for Greasemonkey and Firefox. It should work with other browsers and other extensions, like: Tampermonkey, Violentmonkey...
 
