@@ -1,7 +1,7 @@
 # DuckDuckGo - Decent Search Cats
-**DuckDuckGo** search categories suck!
+(cats as in categories, my dear friends)
 
-This script will completely rebuild DuckDuckGo search category menu - removing News, Shopping, Maps and vertical More menu. Who wants that rubbish anyway? 
+**DuckDuckGo** search categories suck, but despair not. Here is a script that will completely rebuild DuckDuckGo search category menu - removing News, Shopping, Maps and vertical More menu. Who wants that rubbish anyway?
 
 <img src="https://raw.githubusercontent.com/foreachidea/media/main/ddg-decent-search-cats/clodpattery.jpg" alt="clodpattery" width="100%">
 
@@ -16,3 +16,5 @@ Developed and tested on **Greasemonkey** and **Firefox**. However, it should wor
 With Greasemonkey addon enabled, click this [link](https://raw.githubusercontent.com/foreachidea/ddg-decent-search-cats/main/ddg-decent-search-cats.user.js) and the install window will pop up.
 
 On Chome with Tampermonkey you will have to enable **Allow User Scripts**. Right click on your Tampermonkey icon in the toolbar, click on **Manage Extension** and toggle **Allow User Scripts**.
+
+On private/stealth/incognito broser modes you may need to add special permissions and configurations, idk.
