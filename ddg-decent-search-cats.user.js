@@ -5,8 +5,8 @@
 // ==UserScript==
 // @name         DuckDuckGo - Decent Search Cats
 // @namespace    https://github.com/foreachidea/ddg-decent-search-cats
-// @version      2.0
-// @description  Rebuild DuckDuckGo search category navigation: All, Images, Videos and adding Open Street Maps and Google Maps to the list. 
+// @version      2.1
+// @description  Rebuild DuckDuckGo search category navigation: All, Images, Videos and adding Open Street Maps and Google Maps. News, Shopping and vertical More menu removed. 
 // @match        *://*.duckduckgo.com/*
 // @match        *://duckduckgo.com/*
 // @homepageURL  https://github.com/foreachidea/ddg-decent-search-cats
@@ -39,11 +39,6 @@
             active: 'SnptgjT2zdOhGYfNng6g'
         },
 
-        delays:
-        {
-            moreButton: 600
-        },
-
         categories:
         [
             {
@@ -66,6 +61,8 @@
             }
         ]
     };
+	
+	let duckbarObserver = null;
 
 
     // --------------------------------------------------
@@ -155,6 +152,22 @@
             container.appendChild(createCategory(item, activeCategory));
         });
     }
+	
+	function observeCategoryList(container)
+    {
+        duckbarObserver?.disconnect();
+
+        duckbarObserver = new MutationObserver(() =>
+        {
+            hideMoreButton(container);
+        });
+
+        duckbarObserver.observe(container,
+        {
+            childList: true,
+            subtree: true
+        });
+    }
 
 
     function resetNavigation(container)
@@ -164,15 +177,8 @@
             link.classList.remove(CFG.classes.active);
         });
 
-        setTimeout(() =>
-        {
-            const currentContainer = document.querySelector(CFG.selectors.categoryList);
-
-            if (currentContainer)
-            {
-                hideMoreButton(currentContainer);
-            }
-        }, CFG.delays.moreButton);
+        hideMoreButton(container);
+        observeCategoryList(container);
     }
 
 
@@ -190,6 +196,8 @@
         }
 
         renderNavigation(container);
+		hideMoreButton(container);
+        observeCategoryList(container);
 
         return true;
     }
