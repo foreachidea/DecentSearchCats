@@ -11,3 +11,5 @@ Developed and tested on **Greasemonkey** and **Firefox**. However, it should wor
 ## Installation
 
 With Greasemonkey addon enabled, click this [link](https://raw.githubusercontent.com/foreachidea/ddg-decent-search-cats/main/ddg-decent-search-cats.user.js) and the install window will pop up.
+
+On Chome with Tampermonkey you will have to enable **Allow User Scripts**. Right click on your Tampermonkey icon in the toolbar, click on **Manage Extension** and toggle **Allow User Scripts**.
