@@ -1,10 +1,13 @@
-# DuckDuckGo Decent Map
-**DuckDuckGo** search engine provided Map sucks! Let's replace it with **Open Street Map** and **Google Map** instead.
+# DuckDuckGo - Decent Search Cats
+**DuckDuckGo** search categories suck!
 
-<img src="https://raw.githubusercontent.com/foreachidea/media/main/ddg-decent-map/henderson_island_search.jpg" alt="Henderson Island search map" width="100%">
+This script will completely rebuild DuckDUckGo search category menu - removing News, Shopping, Maps and vertical More. Who wants that rubbish anyway? Instead the script will add **Open Street Map** and **Google Map**. Images and Videos remain.
+
+<img src="https://raw.githubusercontent.com/foreachidea/media/main/ddg-decent-search-cats/clodpattery.jpg" alt="clodpattery" width="100%">
+<img src="https://raw.githubusercontent.com/foreachidea/media/main/ddg-decent-search-cats/decent-search-cats.jpg" alt="decent search cats" width="100%">
 
 Developed for **Greasemonkey** and **Firefox**. However, it should work with other browsers and other post-processing extensions, like: Tampermonkey, Violentmonkey...
 
 ## Instalation
 
-With Greasemonkey addon enabled, click this [link](https://raw.githubusercontent.com/foreachidea/ddg-decent-map/main/ddg-decent-map.user.js) and the install window will pop up.
+With Greasemonkey addon enabled, click this [link](https://raw.githubusercontent.com/foreachidea/ddg-decent-search-cats/main/ddg-decent-search-cats.user.js) and the install window will pop up.
