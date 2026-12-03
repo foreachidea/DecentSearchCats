@@ -1,13 +1,13 @@
 # DuckDuckGo - Decent Search Cats
 **DuckDuckGo** search categories suck!
 
-This script will completely rebuild DuckDUckGo search category menu - removing News, Shopping, Maps and vertical More. Who wants that rubbish anyway? Instead the script will add **Open Street Map** and **Google Map**. Images and Videos remain.
+This script will completely rebuild DuckDuckGo search category menu - removing News, Shopping, Maps and vertical More. Who wants that rubbish anyway? Instead, the script will add **Open Street Map** and **Google Map**. Images and Videos remain.
 
 <img src="https://raw.githubusercontent.com/foreachidea/media/main/ddg-decent-search-cats/clodpattery.jpg" alt="clodpattery" width="100%">
 <img src="https://raw.githubusercontent.com/foreachidea/media/main/ddg-decent-search-cats/decent-search-cats.jpg" alt="decent search cats" width="100%">
 
-Developed for **Greasemonkey** and **Firefox**. However, it should work with other browsers and other post-processing extensions, like: Tampermonkey, Violentmonkey...
+Developed and tested on **Greasemonkey** and **Firefox**. However, it should work with other browsers and other post-processing extensions, like: Tampermonkey, Violentmonkey...
 
-## Instalation
+## Installation
 
 With Greasemonkey addon enabled, click this [link](https://raw.githubusercontent.com/foreachidea/ddg-decent-search-cats/main/ddg-decent-search-cats.user.js) and the install window will pop up.
