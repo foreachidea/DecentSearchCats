@@ -29,7 +29,7 @@
     {
         selectors:
         {
-            categoryList: '#react-duckbar ul',
+            categoryList: '#react-duckbar ul:first-of-type',
             searchInput: 'input[name="q"]'
         },
 
@@ -246,7 +246,7 @@
 
     document.addEventListener('click', event =>
     {
-        const allLink = event.target.closest('#react-duckbar ul li:first-child a');
+        const allLink = event.target.closest('#react-duckbar ul:first-of-type li:first-child a');
 
         if (allLink)
         {
