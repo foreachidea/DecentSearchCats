@@ -159,7 +159,7 @@
 
     function resetNavigation(container)
     {
-        container.querySelectorAll('a').forEach(link =>
+        container.querySelectorAll('li:not(:first-child) a').forEach(link =>
         {
             link.classList.remove(CFG.classes.active);
         });
