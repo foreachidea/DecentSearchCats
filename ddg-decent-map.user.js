@@ -1,95 +1,249 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 foreachidea
-// SPDX-FileNotice: Part of the ddg-decent-map script.
+// SPDX-FileNotice: Part of the ddg-decent-search-cats script.
 
 // ==UserScript==
-// @name         DuckDuckGo - Decent Map
-// @namespace    https://github.com/foreachidea/ddg-decent-map
-// @version      1.0
-// @description  Replace DuckDuckGo search header's "Maps" link with "OSM" (OpenStreetMap) and "gMap" (Google Maps) links.
+// @name         DuckDuckGo - Decent Search Cats
+// @namespace    https://github.com/foreachidea/ddg-decent-search-cats
+// @version      2.0
+// @description  Rebuild DuckDuckGo search category navigation: All, Images, Videos and adding Open Street Maps and Google Maps to the list. 
 // @match        *://*.duckduckgo.com/*
 // @match        *://duckduckgo.com/*
-// @homepageURL  https://github.com/foreachidea/ddg-decent-map
-// @supportURL   https://github.com/foreachidea/ddg-decent-map/issues
-// @updateURL    https://raw.githubusercontent.com/foreachidea/ddg-decent-map/main/ddg-decent-map.user.js
-// @downloadURL  https://raw.githubusercontent.com/foreachidea/ddg-decent-map/main/ddg-decent-map.user.js
+// @homepageURL  https://github.com/foreachidea/ddg-decent-search-cats
+// @updateURL    https://raw.githubusercontent.com/foreachidea/ddg-decent-search-cats/main/ddg-decent-search-cats.user.js
+// @downloadURL  https://raw.githubusercontent.com/foreachidea/ddg-decent-search-cats/main/ddg-decent-search-cats.user.js
 // @grant        none
-// @run-at       document-end
+// @run-at       document-idle
 // ==/UserScript==
+
 
 (function ()
 {
-  	  
     'use strict';
 
-    function updateHeader()
+    // --------------------------------------------------
+    // Configuration
+    // --------------------------------------------------
+
+    const CFG =
     {
-      	// find DuckDuckGo header
-        const header = document.querySelector('#react-duckbar');
-
-        if (!header) return;
-
-      
-      	// find 'Maps' link and elements it is nested in
-        const mapLink = [...header.querySelectorAll('ul li > a')]
-            .find(a => a.textContent.trim() === 'Maps');
-
-        if (!mapLink) return;
-
-        const mapLi = mapLink.closest('li');
-        const ul = mapLi?.parentElement;
-
-        if (!mapLi || !ul) return;
-
-      	
-      	// get user query
-        const query =
-            new URLSearchParams(location.search).get('q') ||
-            document.querySelector('input[name="q"]')?.value ||
-            '';
-
-        if (!query) return;
-
-      	
-      	// replace 'Maps' with 'osm' and 'gMap'
-        const createTab = (label, baseUrl) =>
+        selectors:
         {
-            const li = mapLi.cloneNode(false);
-            const a = mapLink.cloneNode(false);
+            categoryList: '#react-duckbar ul',
+            searchInput: 'input[name="q"]'
+        },
 
-            a.textContent = label;
-            a.href = baseUrl + encodeURIComponent(query);
+        classes:
+        {
+            categoryItem: 'kFFXe30DOpq5j1hbWU1q uHPaz1NVFLwooyN_82Xl kt6UuUXSyv0OuHss0m3B CacXtJfGtE47SYE_l9Hn',
+            active: 'SnptgjT2zdOhGYfNng6g'
+        },
 
-            li.appendChild(a);
+        delays:
+        {
+            moreButton: 600
+        },
 
-            return li;
-        };
+        categories:
+        [
+            {
+                label: 'Images',
+                ia: 'images',
+                url: query => createDuckDuckGoUrl(query, 'images')
+            },
+            {
+                label: 'Videos',
+                ia: 'videos',
+                url: query => createDuckDuckGoUrl(query, 'videos')
+            },
+            {
+                label: 'Open Street Map',
+                url: query => `https://www.openstreetmap.org/search?query=${encodeURIComponent(query)}`
+            },
+            {
+                label: 'Google Map',
+                url: query => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
+            }
+        ]
+    };
 
-        const osm = createTab(
-            'OSM',
-            'https://www.openstreetmap.org/search?query='
-        );
 
-        const gmap = createTab(
-            'gMap',
-            'https://www.google.com/maps/search/?api=1&query='
-        );
+    // --------------------------------------------------
+    // URL generation
+    // --------------------------------------------------
 
-        mapLi.replaceWith(osm, gmap);
-      
-      	
-      	// stop observing page mutations after the links update
-      	observer.disconnect();
+    function createDuckDuckGoUrl(query, category)
+    {
+        const url = new URL('https://duckduckgo.com/');
+
+        url.searchParams.set('t', 'ffab');
+        url.searchParams.set('q', query);
+        url.searchParams.set('ia', category);
+        url.searchParams.set('iax', category);
+
+        return url.href;
     }
 
-  
-  	// observe page for mutations. header is loaded with react, after page load
-    const observer = new MutationObserver(updateHeader);
 
-    observer.observe(document.documentElement,
+    function getSearchQuery()
     {
-        childList: true,
-        subtree: true
+        return new URLSearchParams(location.search).get('q')
+            || document.querySelector(CFG.selectors.searchInput)?.value
+            || '';
+    }
+
+
+    // --------------------------------------------------
+    // DOM utilities
+    // --------------------------------------------------
+
+    function createCategory(item, activeCategory)
+    {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+
+        a.className = CFG.classes.categoryItem;
+        a.textContent = item.label;
+        a.href = item.url(getSearchQuery());
+
+        if (item.ia)
+        {
+            a.dataset.ia = item.ia;
+        }
+
+        a.classList.toggle(
+            CFG.classes.active,
+            Boolean(item.ia && item.ia === activeCategory)
+        );
+
+        li.appendChild(a);
+
+        return li;
+    }
+
+
+    function hideDefaultCategories(container)
+    {
+        [...container.children].slice(1).forEach(item =>
+        {
+            item.style.display = 'none';
+        });
+    }
+
+
+    function hideMoreButton(container)
+    {
+        const moreButton = [...container.querySelectorAll('button')]
+            .find(button => button.textContent.trim() === 'More');
+
+        moreButton?.closest('li')?.style.setProperty('display', 'none');
+    }
+
+
+    // --------------------------------------------------
+    // Navigation
+    // --------------------------------------------------
+
+    function renderNavigation(container)
+    {
+        const activeCategory = new URLSearchParams(location.search).get('ia');
+
+        hideDefaultCategories(container);
+
+        CFG.categories.forEach(item =>
+        {
+            container.appendChild(createCategory(item, activeCategory));
+        });
+    }
+
+
+    function resetNavigation(container)
+    {
+        container.querySelectorAll('a').forEach(link =>
+        {
+            link.classList.remove(CFG.classes.active);
+        });
+
+        setTimeout(() =>
+        {
+            const currentContainer = document.querySelector(CFG.selectors.categoryList);
+
+            if (currentContainer)
+            {
+                hideMoreButton(currentContainer);
+            }
+        }, CFG.delays.moreButton);
+    }
+
+
+    // --------------------------------------------------
+    // Lifecycle
+    // --------------------------------------------------
+
+    function initialise()
+    {
+        const container = document.querySelector(CFG.selectors.categoryList);
+
+        if (!container || container.children.length <= 1)
+        {
+            return false;
+        }
+
+        renderNavigation(container);
+
+        return true;
+    }
+
+
+    function observeHeader()
+    {
+        const observer = new MutationObserver(() =>
+        {
+            if (initialise())
+            {
+                observer.disconnect();
+            }
+        });
+
+        observer.observe(document.documentElement,
+        {
+            childList: true,
+            subtree: true
+        });
+
+        // Handle case where header already exists.
+        if (initialise())
+        {
+            observer.disconnect();
+        }
+    }
+
+
+    function handleAllClick()
+    {
+        const container = document.querySelector(CFG.selectors.categoryList);
+
+        if (container)
+        {
+            resetNavigation(container);
+        }
+    }
+
+
+    // --------------------------------------------------
+    // Start
+    // --------------------------------------------------
+
+    observeHeader();
+
+    document.addEventListener('click', event =>
+    {
+        const allLink = event.target.closest('#react-duckbar ul li:first-child a');
+
+        if (allLink)
+        {
+            handleAllClick();
+        }
     });
-  
+
 })();
